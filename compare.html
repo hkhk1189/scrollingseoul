@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두 상권 비교 · 서울은 스크롤중</title>
+  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="compare.css?v=22">
+  <script src="data.js" defer></script>
+  <script src="districts.js?v=3" defer></script>
+  <script src="district-metrics.js" defer></script>
+  <script src="page-transition.js?v=1" defer></script>
+  <script src="compare.js?v=15" defer></script>
+</head>
+<body>
+  <main id="compare" class="comparison" aria-labelledby="compare-heading" tabindex="-1">
+    <header class="compare-header">
+      <a href="index.html#map" class="compare-back">← 상권 지도</a>
+      <h2 id="compare-heading">두 상권의 하루</h2>
+    </header>
+    <div class="compare-planets">
+      <div class="compare-choice a" data-label="첫 번째 상권"><span>첫 번째 상권</span><select id="compare-first" hidden></select></div>
+      <div class="compare-choice b" data-label="두 번째 상권"><span>두 번째 상권</span><select id="compare-second" hidden></select></div>
+    </div>
+    <div class="compare-metrics" role="group" aria-label="비교 지표">
+      <button type="button" data-metric="traffic" aria-pressed="true">유동인구</button>
+      <button type="button" data-metric="sales" aria-pressed="false">추정매출</button>
+      <button type="button" data-metric="industry" aria-pressed="false">주요 업종</button>
+    </div>
+    <p id="compare-empty" class="compare-empty" role="status" hidden>비교할 상권을 두 곳 골라 주세요.</p>
+    <section id="compare-report" class="compare-data" aria-labelledby="compare-chart-title" hidden>
+      <div class="compare-chart">
+        <div class="compare-chart-heading"><h2 id="compare-chart-title"></h2><span id="compare-period"></span></div>
+        <div id="compare-legend" class="compare-legend"></div>
+        <div id="compare-time">
+          <p id="compare-time-readout" aria-live="polite"></p>
+          <div class="compare-slider-wrap">
+            <span class="compare-slider-wave-track" aria-hidden="true"><span class="compare-slider-wave"></span></span>
+            <input id="compare-slider" type="range" min="0" max="5" step="0.01" value="3" aria-label="공통 시간대">
+          </div>
+          <div id="compare-slots" aria-hidden="true"></div>
+        </div>
+        <div id="compare-plot" role="group" aria-label="같은 눈금으로 표시한 두 상권 비교 그래프"></div>
+      </div>
+      <aside class="compare-summary" aria-label="비교 설명" aria-live="polite">
+        <div class="compare-summary-label">비교 요약</div>
+        <p id="compare-insight" class="compare-insight"></p>
+        <p id="compare-stat" class="compare-stat"></p>
+        <p id="compare-stat-caption" class="compare-stat-caption"></p>
+        <p id="compare-note" class="compare-note"></p>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

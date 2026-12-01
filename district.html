@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>상권 탐색 · 서울은 스크롤중</title>
+  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="district.css?v=36">
+  <script src="data.js" defer></script>
+  <script src="districts.js?v=3" defer></script>
+  <script src="district-metrics.js" defer></script>
+  <script src="page-transition.js?v=1" defer></script>
+  <script src="district.js?v=27" defer></script>
+</head>
+<body class="district-page">
+  <main class="district-journey">
+    <div class="district-stage">
+      <canvas id="district-river" aria-hidden="true"></canvas>
+      <nav class="district-nav" aria-label="상권 탐색">
+        <a href="index.html#map">← 상권 지도</a>
+        <span id="district-group-name"></span>
+        <a id="district-compare" href="compare.html">비교에 담기 ↗</a>
+      </nav>
+      <header class="district-heading">
+        <h1 id="district-name"></h1>
+        <p id="district-intro"></p>
+      </header>
+      <div class="planet-track" aria-hidden="true"></div>
+      <section id="district-carousel" class="district-carousel" aria-label="세부 상권" tabindex="0">
+        <div id="district-planets"></div>
+      </section>
+      <div id="satellites" class="satellites" inert><div class="satellite-track" aria-hidden="true"></div></div>
+      <div id="analysis" class="analysis" inert>
+        <div id="metric-tooltip" class="metric-tooltip" role="status" hidden></div>
+        <nav id="period-selector" class="year-nav" aria-label="연도와 분기 선택">
+          <button type="button" data-period-index="0" data-slot="center" aria-label="2025년 4분기" aria-pressed="true" tabindex="0">
+            <strong>2025</strong><span class="quarter-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button type="button" data-period-index="1" data-slot="right" aria-label="2026년 2분기" aria-pressed="false" tabindex="0">
+            <strong>2026</strong><span class="quarter-dots" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </nav>
+        <aside id="metric-panel" class="metric-panel" aria-label="지표 상세" hidden>
+          <button type="button" class="close" aria-label="지표 상세 닫기">×</button>
+          <div id="metric-content"></div>
+        </aside>
+      </div>
+      <button type="button" class="district-down" aria-label="상권 데이터 보기"><span aria-hidden="true">↓</span></button>
+      <p id="district-announcement" class="visually-hidden" aria-live="polite"></p>
+    </div>
+  </main>
+</body>
+</html>

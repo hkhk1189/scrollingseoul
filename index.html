@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="한강을 따라 서울의 상권과 사람들의 흐름을 살펴보는 인터랙티브 지도">
+  <title>서울은 스크롤중 · Scrolling Seoul</title>
+  <link rel="stylesheet" href="style.css?v=42">
+  <script src="data.js" defer></script>
+  <script src="districts.js?v=3" defer></script>
+  <script src="page-transition.js?v=1" defer></script>
+  <script src="app.js?v=31" defer></script>
+</head>
+<body>
+  <main class="journey">
+    <section class="stage" aria-labelledby="title">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <header class="masthead">
+        <a href="#" class="brand">SCROLLING <b>SEOUL</b></a>
+      </header>
+      <div class="headline">
+        <h1 id="title">서울은 <span class="title-line">스크롤중<span class="title-dot">.</span></span></h1>
+      </div>
+      <div class="map-copy" aria-label="서울 상권 지도 소개">
+        <p>골목과 대로를 따라 서울의 상권이 이어져요.<br>빛으로 사람들이 모이는 곳과 시간을 보여줘요.</p>
+      </div>
+      <div class="intro">
+        <p>한강 너머, 저마다의 빛을 내는 서울의 상권들.<br>스크롤을 내리며 사람들이 모이고 흩어지는 흐름을 살펴보세요.</p>
+      </div>
+      <button class="scroll-cue" type="button"><span class="scroll-icon" aria-hidden="true">↓</span><span>스크롤하여 탐색</span></button>
+      <div class="intro-index">서울의 밤 <span></span> 상권의 빛</div>
+      <div class="map-ui" inert>
+        <nav class="map-heading" aria-label="상권 탐색">
+          <a href="#">서울은 스크롤중</a>
+          <div class="map-actions">
+            <a href="compare.html">두 상권 비교</a>
+            <button type="button" class="index-button">상권 목록</button>
+          </div>
+        </nav>
+        <div class="map-credit">숙명여자대학교 데이터시각화와 정보디자인</div>
+        <div class="time-control week-control">
+          <h2 class="week-title">서울의 일주일</h2>
+          <div class="week-timeline" role="img" aria-label="일요일부터 토요일까지 자동으로 흐르는 일주일">
+            <div class="week-track" aria-hidden="true"></div>
+            <span class="week-day-dot" data-day="S" style="--day-position:0%" title="일요일"></span>
+            <span class="week-day-dot" data-day="M" style="--day-position:16.6667%" title="월요일"></span>
+            <span class="week-day-dot" data-day="T" style="--day-position:33.3333%" title="화요일"></span>
+            <span class="week-day-dot" data-day="W" style="--day-position:50%" title="수요일"></span>
+            <span class="week-day-dot" data-day="T" style="--day-position:66.6667%" title="목요일"></span>
+            <span class="week-day-dot" data-day="F" style="--day-position:83.3333%" title="금요일"></span>
+            <span class="week-day-dot" data-day="S" style="--day-position:100%" title="토요일"></span>
+            <span id="week-planet" class="week-planet" aria-hidden="true"></span>
+          </div>
+          <output id="week-status" class="visually-hidden" aria-live="polite">일요일</output>
+          <input id="map-time" type="range" min="0" max="6" step="1" value="0" aria-valuetext="전체 시간" hidden aria-hidden="true" tabindex="-1">
+          <output id="time-selection" for="map-time" hidden>전체 시간</output>
+        </div>
+        <div id="constellations"></div>
+        <div id="tooltip" role="status" hidden></div>
+      </div>
+      <aside id="detail" aria-label="상권 정보" hidden>
+        <button type="button" class="close" aria-label="상권 정보 닫기">×</button>
+        <div id="detail-content"></div>
+      </aside>
+    </section>
+  </main>
+  <dialog id="index">
+    <form method="dialog"><button class="close" aria-label="상권 목록 닫기">×</button></form>
+    <h2>서울 상권 목록</h2>
+    <label for="search">상권명 검색</label>
+    <input id="search" placeholder="예: 을지로" autocomplete="off">
+    <div id="results"></div>
+    <p class="source">첨부된 서울시 상권분석서비스 자료 기준 · 2026년 2분기</p>
+  </dialog>
+</body>
+</html>
